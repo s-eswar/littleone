@@ -118,17 +118,6 @@ st.markdown("""
         box-sizing: border-box !important;
     }
 
-    /* FORCE COLUMNS TO STAY HORIZONTAL ON MOBILE DEVICESS */
-    div[data-testid="stHorizontalBlock"] {
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        align-items: center !important;
-        gap: 8px !important;
-    }
-    div[data-testid="column"] {
-        min-width: 0 !important;
-    }
-
     /* AMBIENT BACKGROUND GLOW */
     @keyframes glowPulse {
         0% { transform: scale(1) translate(-50%, -50%); opacity: 0.35; }
@@ -189,7 +178,6 @@ st.markdown("""
         font-size: 0.82rem !important;
         backdrop-filter: blur(10px);
         transition: all 0.25s ease !important;
-        white-space: nowrap !important;
     }
     div.stButton > button:hover {
         background: rgba(232, 167, 192, 0.25) !important;
@@ -197,7 +185,7 @@ st.markdown("""
         border-color: #E8A7C0 !important;
     }
 
-    /* TOP TAB NAVIGATION BUTTONS */
+    /* TOP TAB NAVIGATION BUTTONS (STRETCH 50/50 PERFECTLY) */
     .st-key-nav_baby, .st-key-nav_wisdom {
         width: 100% !important;
     }
@@ -207,6 +195,7 @@ st.markdown("""
     }
 
     /* BOTTOM NAVIGATION CONTROL DECK ALIGNMENT */
+    /* Left Arrow: Flush Left Edge */
     .st-key-b_prev {
         display: flex !important;
         justify-content: flex-start !important;
@@ -220,6 +209,7 @@ st.markdown("""
         margin: 0 !important;
     }
 
+    /* Center Reveal Button: Exact Dead Center */
     .st-key-b_reveal, .st-key-q_reveal {
         display: flex !important;
         justify-content: center !important;
@@ -231,6 +221,7 @@ st.markdown("""
         margin: 0 auto !important;
     }
 
+    /* Right Arrow: Flush Right Edge */
     .st-key-b_next {
         display: flex !important;
         justify-content: flex-end !important;
