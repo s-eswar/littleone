@@ -2,7 +2,7 @@
 import streamlit as st
 
 # ------------------------------------------------------------------------------
-# 1. HARDCODED DATA WITH UNICODE ESCAPES (PYCHARM & STREAMLIT SAFE)
+# 1. HARDCODED DATA WITH UNICODE ESCAPES
 # ------------------------------------------------------------------------------
 BABY_DATA = [
     {
@@ -93,7 +93,7 @@ EMOTION_WISDOM = {
 }
 
 # ------------------------------------------------------------------------------
-# 2. PAGE CONFIG & ZERO-SCROLL CANVAS CSS
+# 2. PAGE CONFIG & PINPOINT ACCURATE CSS STYLESHEET
 # ------------------------------------------------------------------------------
 st.set_page_config(page_title="Little One's Journey", layout="wide", initial_sidebar_state="collapsed")
 
@@ -101,49 +101,47 @@ st.markdown("""
 <style>
     @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-    header, footer, #MainMenu { visibility: hidden; }
+    header, footer, #MainMenu { visibility: hidden !important; }
 
     html, body, [data-testid="stAppViewContainer"], .main {
-        height: 100vh !important;
-        max-height: 100vh !important;
-        overflow: hidden !important;
-        background: #120A10;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-        color: #F8F0F4;
+        background: #120A10 !important;
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        color: #F8F0F4 !important;
     }
 
+    /* UNIFIED FLUID MAIN CONTAINER */
     .block-container {
-        padding: 0.8rem 1.5rem !important;
-        max-width: 520px !important;
-        margin: 0 auto;
-        height: 100vh;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        padding: 1.5rem 1rem !important;
+        max-width: 440px !important;
+        width: 100% !important;
+        margin: 0 auto !important;
+        box-sizing: border-box !important;
     }
 
+    /* AMBIENT BACKGROUND GLOW */
     @keyframes glowPulse {
-        0% { transform: scale(1) translate(-50%, -50%); opacity: 0.4; }
-        50% { transform: scale(1.25) translate(-45%, -52%); opacity: 0.75; }
-        100% { transform: scale(1) translate(-50%, -50%); opacity: 0.4; }
+        0% { transform: scale(1) translate(-50%, -50%); opacity: 0.35; }
+        50% { transform: scale(1.2) translate(-48%, -50%); opacity: 0.6; }
+        100% { transform: scale(1) translate(-50%, -50%); opacity: 0.35; }
     }
     .ambient-light {
         position: fixed;
-        top: 35%;
+        top: 40%;
         left: 50%;
-        width: 380px;
-        height: 380px;
+        width: 360px;
+        height: 360px;
         border-radius: 50%;
-        filter: blur(80px);
-        animation: glowPulse 12s infinite ease-in-out;
+        filter: blur(90px);
+        animation: glowPulse 10s infinite ease-in-out;
         z-index: 0;
         pointer-events: none;
     }
 
+    /* HEADER & TYPOGRAPHY */
     .app-header {
         text-align: center;
         z-index: 2;
-        margin-bottom: 0.1rem;
+        margin-bottom: 1.2rem;
     }
     .brand-eyebrow {
         font-size: 0.7rem;
@@ -152,31 +150,34 @@ st.markdown("""
         color: #E8A7C0;
         font-weight: 700;
     }
-    .app-title {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 2.1rem;
-        font-weight: 700;
-        color: #FFFFFF;
-        margin: -2px 0 0 0;
-        letter-spacing: 0.5px;
+    .app-title, [data-testid="stMarkdownContainer"] h1 {
+        font-family: 'Cormorant Garamond', serif !important;
+        font-size: 2.3rem !important;
+        font-weight: 700 !important;
+        color: #FFFFFF !important;
+        margin: 0 !important;
+        line-height: 1.1 !important;
+    }
+    .hero-title, [data-testid="stMarkdownContainer"] h2 {
+        font-family: 'Cormorant Garamond', serif !important;
+        font-size: 2rem !important;
+        font-weight: 700 !important;
+        color: #FFFFFF !important;
+        margin: 4px 0 6px 0 !important;
+        line-height: 1.15 !important;
     }
 
-    div[data-baseweb="select"] {
-        border-radius: 20px !important;
-        background: rgba(255, 255, 255, 0.08) !important;
-    }
-
+    /* BASE BUTTON STYLING */
     div.stButton > button {
-        width: 100% !important;
-        border-radius: 30px !important;
+        height: 42px !important;
+        border-radius: 25px !important;
         border: 1px solid rgba(255, 255, 255, 0.18) !important;
         background: rgba(255, 255, 255, 0.08) !important;
         color: #E8D5E0 !important;
         font-weight: 600 !important;
-        font-size: 0.85rem !important;
-        padding: 0.45rem 0.8rem !important;
+        font-size: 0.82rem !important;
         backdrop-filter: blur(10px);
-        transition: all 0.3s ease !important;
+        transition: all 0.25s ease !important;
     }
     div.stButton > button:hover {
         background: rgba(232, 167, 192, 0.25) !important;
@@ -184,20 +185,80 @@ st.markdown("""
         border-color: #E8A7C0 !important;
     }
 
+    /* TOP TAB NAVIGATION BUTTONS (STRETCH 50/50 PERFECTLY) */
+    .st-key-nav_baby, .st-key-nav_wisdom {
+        width: 100% !important;
+    }
+    .st-key-nav_baby > button, .st-key-nav_wisdom > button {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+
+    /* BOTTOM NAVIGATION CONTROL DECK ALIGNMENT */
+    /* Left Arrow: Flush Left Edge */
+    .st-key-b_prev {
+        display: flex !important;
+        justify-content: flex-start !important;
+        width: 100% !important;
+    }
+    .st-key-b_prev > button {
+        width: 42px !important;
+        height: 42px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+
+    /* Center Reveal Button: Exact Dead Center */
+    .st-key-b_reveal, .st-key-q_reveal {
+        display: flex !important;
+        justify-content: center !important;
+        width: 100% !important;
+    }
+    .st-key-b_reveal > button, .st-key-q_reveal > button {
+        width: 100% !important;
+        max-width: 170px !important;
+        margin: 0 auto !important;
+    }
+
+    /* Right Arrow: Flush Right Edge */
+    .st-key-b_next {
+        display: flex !important;
+        justify-content: flex-end !important;
+        width: 100% !important;
+    }
+    .st-key-b_next > button {
+        width: 42px !important;
+        height: 42px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+        margin: 0 0 0 auto !important;
+    }
+
+    div[data-baseweb="select"] {
+        border-radius: 20px !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+        margin-bottom: 12px;
+    }
+
+    /* MAIN CARD CONTAINER */
     .canvas-card {
         position: relative;
         z-index: 2;
-        height: 54vh;
-        border-radius: 32px;
-        background: rgba(30, 18, 26, 0.75);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        width: 100%;
+        min-height: 380px;
+        border-radius: 28px;
+        background: rgba(30, 18, 26, 0.82);
+        border: 1px solid rgba(255, 255, 255, 0.16);
         backdrop-filter: blur(20px);
-        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.2);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
         overflow: hidden;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        padding: 20px;
+        padding: 22px 18px;
+        margin-bottom: 12px;
+        box-sizing: border-box;
     }
 
     .card-hero-bg {
@@ -208,18 +269,18 @@ st.markdown("""
         height: 100%;
         background-size: cover;
         background-position: center;
-        opacity: 0.25;
+        opacity: 0.22;
         z-index: 1;
     }
 
     .badge-pill {
         align-self: center;
-        background: rgba(255, 255, 255, 0.15);
-        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.22);
         backdrop-filter: blur(12px);
-        padding: 5px 16px;
+        padding: 5px 14px;
         border-radius: 20px;
-        font-size: 0.76rem;
+        font-size: 0.72rem;
         font-weight: 700;
         letter-spacing: 0.5px;
         color: #FFD8E4;
@@ -231,59 +292,50 @@ st.markdown("""
         position: relative;
         z-index: 3;
         text-align: center;
-        margin: auto 0;
+        margin: 16px 0;
     }
 
     .emoji-display {
-        font-size: 3.5rem;
+        font-size: 3.4rem;
         line-height: 1;
         margin-bottom: 6px;
-        filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
-    }
-
-    .hero-title {
-        font-family: 'Cormorant Garamond', serif;
-        font-size: 2rem;
-        font-weight: 700;
-        color: #FFFFFF;
-        line-height: 1.1;
-        margin: 4px 0 6px 0;
+        filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
     }
 
     .hero-subtitle {
         color: #FFD1E1;
         font-weight: 600;
-        font-size: 1rem;
+        font-size: 0.98rem;
         margin-bottom: 8px;
     }
 
     .hero-desc {
         color: #D8C2CE;
-        font-size: 0.9rem;
-        line-height: 1.4;
-        max-width: 92%;
+        font-size: 0.88rem;
+        line-height: 1.42;
+        max-width: 95%;
         margin: 0 auto;
     }
 
     .sanskrit-box {
-        font-family: 'Cormorant Garamond', serif;
+        font-family: 'Cormorant Garamond', serif !important;
         font-size: 1.05rem;
         color: #FFE680;
-        line-height: 1.4;
+        line-height: 1.38;
         font-style: italic;
-        background: rgba(0, 0, 0, 0.4);
-        padding: 10px 14px;
-        border-radius: 16px;
+        background: rgba(0, 0, 0, 0.45);
+        padding: 10px 12px;
+        border-radius: 14px;
         border-left: 3px solid #FFE680;
-        margin: 8px 0;
+        margin: 10px 0;
     }
 
     .reveal-box {
         background: rgba(232, 167, 192, 0.18);
         border: 1px solid rgba(232, 167, 192, 0.35);
-        border-radius: 18px;
-        padding: 12px 16px;
-        font-size: 0.88rem;
+        border-radius: 16px;
+        padding: 12px 14px;
+        font-size: 0.86rem;
         color: #FFF0F5;
         line-height: 1.4;
     }
@@ -292,7 +344,7 @@ st.markdown("""
         position: relative;
         z-index: 3;
         text-align: center;
-        color: rgba(255, 255, 255, 0.55);
+        color: rgba(255, 255, 255, 0.5);
         font-size: 0.72rem;
     }
 </style>
@@ -325,7 +377,7 @@ def prev_baby_card():
 
 
 # ------------------------------------------------------------------------------
-# 4. HEADER & NAVIGATION
+# 4. HEADER & TOP NAVIGATION
 # ------------------------------------------------------------------------------
 st.markdown("""
 <div class="app-header">
@@ -336,16 +388,16 @@ st.markdown("""
 
 nav_col1, nav_col2 = st.columns(2)
 with nav_col1:
-    if st.button("\U0001F951 Baby Milestones"):
+    if st.button("\U0001F951 Baby Milestones", key="nav_baby"):
         st.session_state.current_tab = "baby"
         st.session_state.is_revealed = False
 
 with nav_col2:
-    if st.button("\U0001F4DC Sacred Wisdom"):
+    if st.button("\U0001F4DC Sacred Wisdom", key="nav_wisdom"):
         st.session_state.current_tab = "quotes"
         st.session_state.is_revealed = False
 
-# Ambient Light Logic
+# Dynamic ambient background glow
 if st.session_state.current_tab == "baby":
     active_accent = BABY_DATA[st.session_state.baby_idx]["accent"]
 elif st.session_state.selected_emotion and st.session_state.selected_emotion in EMOTION_WISDOM:
@@ -356,7 +408,7 @@ else:
 st.markdown(f'<div class="ambient-light" style="background: {active_accent};"></div>', unsafe_allow_html=True)
 
 # ------------------------------------------------------------------------------
-# 5. MAIN ARTISTIC CANVAS CARD
+# 5. MAIN ARTISTIC CANVAS CARD & CONTROL DECK
 # ------------------------------------------------------------------------------
 if st.session_state.current_tab == "baby":
     item = BABY_DATA[st.session_state.baby_idx]
@@ -382,25 +434,24 @@ if st.session_state.current_tab == "baby":
 </div>
 """, unsafe_allow_html=True)
 
-    ctrl_left, ctrl_center, ctrl_right = st.columns([1, 2.5, 1])
+    ctrl_left, ctrl_center, ctrl_right = st.columns([1, 2, 1])
     with ctrl_left:
         if st.button("\u25C4", key="b_prev"):
             prev_baby_card()
-            st.experimental_rerun()
+            st.rerun()
 
     with ctrl_center:
         reveal_label = "\u2728 Hide Details" if st.session_state.is_revealed else "\u2728 Tap to Reveal"
         if st.button(reveal_label, key="b_reveal"):
             st.session_state.is_revealed = not st.session_state.is_revealed
-            st.experimental_rerun()
+            st.rerun()
 
     with ctrl_right:
         if st.button("\u25BA", key="b_next"):
             next_baby_card()
-            st.experimental_rerun()
+            st.rerun()
 
 else:
-    # Option List with Initial Placeholder
     DEFAULT_PLACEHOLDER = "-- Select how you are feeling --"
     emotion_options = [DEFAULT_PLACEHOLDER] + list(EMOTION_WISDOM.keys())
 
@@ -447,7 +498,9 @@ else:
 </div>
 """, unsafe_allow_html=True)
 
-        reveal_label = "\u2728 Hide Reflection" if st.session_state.is_revealed else "\u2728 Tap for Maternal Guidance"
-        if st.button(reveal_label, key="q_reveal"):
-            st.session_state.is_revealed = not st.session_state.is_revealed
-            st.experimental_rerun()
+        ctrl_left, ctrl_center, ctrl_right = st.columns([1, 2, 1])
+        with ctrl_center:
+            reveal_label = "\u2728 Hide Reflection" if st.session_state.is_revealed else "\u2728 Tap for Guidance"
+            if st.button(reveal_label, key="q_reveal"):
+                st.session_state.is_revealed = not st.session_state.is_revealed
+                st.rerun()
