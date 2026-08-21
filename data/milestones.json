@@ -1,0 +1,38 @@
+[
+  {
+    "week": 8,
+    "size": "a Raspberry",
+    "emoji": "🫐",
+    "short_msg": "Taste buds are forming, and tiny arms and legs are moving!",
+    "revealed_detail": "Your baby is about 0.6 inches long! Neural connections are forming rapidly in the brain, and webbed fingers and toes are starting to separate.",
+    "img": "https://images.unsplash.com/photo-1577069861033-55d04ace4ef0?auto=format&fit=crop&w=800&q=80",
+    "accent": "rgba(180, 100, 210, 0.4)"
+  },
+  {
+    "week": 12,
+    "size": "a Sweet Plum",
+    "emoji": "🍑",
+    "short_msg": "Tiny fingernails are forming! Gentle, un-felt flutterings begin.",
+    "revealed_detail": "Your baby is now about 2 inches long! Reflexes are developing—fingers will soon start to open and close, and toes will curl.",
+    "img": "https://images.unsplash.com/photo-1590502593747-422e16f73752?auto=format&fit=crop&w=800&q=80",
+    "accent": "rgba(230, 126, 160, 0.4)"
+  },
+  {
+    "week": 16,
+    "size": "a Fresh Avocado",
+    "emoji": "🥑",
+    "short_msg": "Heart actively pumping blood! Facial muscles start practicing expressions.",
+    "revealed_detail": "Measuring nearly 4.5 inches! The eyes can now move slowly behind closed eyelids, and the delicate skeletal system is continuing to harden.",
+    "img": "https://images.unsplash.com/photo-1519996529931-28324d5a630e?auto=format&fit=crop&w=800&q=80",
+    "accent": "rgba(100, 180, 120, 0.4)"
+  },
+  {
+    "week": 20,
+    "size": "a Golden Banana",
+    "emoji": "🍌",
+    "short_msg": "Halfway landmark! Baby can now hear your heartbeat and outside music.",
+    "revealed_detail": "Around 10 inches long! Vernix caseosa (a protective coating) covers the skin. You'll feel much stronger kicks and rolls during quiet hours.",
+    "img": "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=800&q=80",
+    "accent": "rgba(240, 200, 80, 0.4)"
+  }
+]

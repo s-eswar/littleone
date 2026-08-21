@@ -1,0 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* Hide standard Streamlit header, footer, and main menu */
+header, footer, #MainMenu {
+    visibility: hidden !important;
+}
+
+/* Global canvas & background */
+html, body, [data-testid="stAppViewContainer"], .main {
+    background: #120A10 !important;
+    font-family: 'Plus Jakarta Sans', sans-serif !important;
+    color: #F8F0F4 !important;
+}
+
+/* Mobile-first centered view container */
+.block-container {
+    padding: 1.2rem 1rem !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+}
+
+/* Dynamic ambient glow animation */
+@keyframes glowPulse {
+    0% { transform: scale(1) translate(-50%, -50%); opacity: 0.35; }
+    50% { transform: scale(1.2) translate(-48%, -50%); opacity: 0.6; }
+    100% { transform: scale(1) translate(-50%, -50%); opacity: 0.35; }
+}
+
+.ambient-light {
+    position: fixed;
+    top: 40%;
+    left: 50%;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    filter: blur(90px);
+    animation: glowPulse 10s infinite ease-in-out;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* App Header */
+.app-header {
+    text-align: center;
+    z-index: 2;
+    margin-bottom: 0.8rem;
+}
+
+.brand-eyebrow {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #E8A7C0;
+    font-weight: 700;
+}
+
+.app-title {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    margin: 0 !important;
+    line-height: 1.1 !important;
+}
+
+/* Expander override for Due Date picker */
+div[data-testid="stExpander"] {
+    background: rgba(255, 255, 255, 0.05) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 16px !important;
+    margin-bottom: 12px;
+}
+
+/* Custom Button styling */
+div.stButton > button {
+    height: 42px !important;
+    border-radius: 25px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #E8D5E0 !important;
+    font-weight: 600 !important;
+    font-size: 0.82rem !important;
+    backdrop-filter: blur(10px);
+    transition: all 0.25s ease !important;
+}
+
+div.stButton > button:hover {
+    background: rgba(232, 167, 192, 0.25) !important;
+    color: #FFFFFF !important;
+    border-color: #E8A7C0 !important;
+}
+
+/* Button key overrides for layout alignment */
+.st-key-nav_baby, .st-key-nav_wisdom { width: 100% !important; }
+.st-key-nav_baby > button, .st-key-nav_wisdom > button { width: 100% !important; margin: 0 !important; }
+
+.st-key-b_prev { display: flex !important; justify-content: flex-start !important; width: 100% !important; }
+.st-key-b_prev > button { width: 42px !important; height: 42px !important; border-radius: 50% !important; padding: 0 !important; }
+
+.st-key-b_reveal, .st-key-q_reveal { display: flex !important; justify-content: center !important; width: 100% !important; }
+.st-key-b_reveal > button, .st-key-q_reveal > button { width: 100% !important; max-width: 170px !important; margin: 0 auto !important; }
+
+.st-key-b_next { display: flex !important; justify-content: flex-end !important; width: 100% !important; }
+.st-key-b_next > button { width: 42px !important; height: 42px !important; border-radius: 50% !important; padding: 0 !important; margin: 0 0 0 auto !important; }
+
+/* Dropdown / Selectbox override */
+div[data-baseweb="select"] {
+    border-radius: 20px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    margin-bottom: 12px;
+}
+
+/* Glassmorphic Canvas Card */
+.canvas-card {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    min-height: 380px;
+    border-radius: 28px;
+    background: rgba(30, 18, 26, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 22px 18px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+
+.card-hero-bg {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-size: cover; background-position: center;
+    opacity: 0.22; z-index: 1;
+}
+
+.badge-pill {
+    align-self: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: #FFD8E4;
+    text-transform: uppercase;
+    z-index: 3;
+}
+
+.card-body-content {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    margin: 16px 0;
+}
+
+.emoji-display {
+    font-size: 3.4rem;
+    line-height: 1;
+    margin-bottom: 6px;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.4));
+}
+
+.hero-title {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 1.9rem !important;
+    font-weight: 700 !important;
+    color: #FFFFFF !important;
+    margin: 4px 0 6px 0 !important;
+    line-height: 1.15 !important;
+}
+
+.hero-subtitle {
+    color: #FFD1E1;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.hero-desc {
+    color: #D8C2CE;
+    font-size: 0.88rem;
+    line-height: 1.42;
+    max-width: 95%;
+    margin: 0 auto;
+}
+
+.sanskrit-box {
+    font-family: 'Cormorant Garamond', serif !important;
+    font-size: 1.05rem;
+    color: #FFE680;
+    line-height: 1.38;
+    font-style: italic;
+    background: rgba(0, 0, 0, 0.45);
+    padding: 10px 12px;
+    border-radius: 14px;
+    border-left: 3px solid #FFE680;
+    margin: 10px 0;
+}
+
+.reveal-box {
+    background: rgba(232, 167, 192, 0.18);
+    border: 1px solid rgba(232, 167, 192, 0.35);
+    border-radius: 16px;
+    padding: 12px 14px;
+    font-size: 0.86rem;
+    color: #FFF0F5;
+    line-height: 1.4;
+}
+
+.card-footer-text {
+    position: relative;
+    z-index: 3;
+    text-align: center;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 0.72rem;
+}
